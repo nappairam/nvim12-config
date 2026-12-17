@@ -91,8 +91,8 @@ local cmdline = require("vim._core.ui2.cmdline")
 -- Override msg window position to float at top-right with a rounded border
 -- instead of the default bottom-left laststatus-relative position
 local orig_set_pos = msgs.set_pos
-msgs.set_pos = function(tgt)
-  orig_set_pos(tgt)
+msgs.set_pos = function(tgt, focus)
+  orig_set_pos(tgt, focus)
   if (tgt == "msg" or tgt == nil) and vim.api.nvim_win_is_valid(ui2.wins.msg) then
     pcall(vim.api.nvim_win_set_config, ui2.wins.msg, {
       relative = "editor",
