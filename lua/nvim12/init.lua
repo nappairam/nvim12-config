@@ -3,6 +3,7 @@ require('nvim12.keymaps')
 require('nvim12.diagnostics')
 require('nvim12.autocmds')
 require('nvim12.detached').setup()
+require('nvim12.instances').setup()
 
 vim.cmd.colorscheme('habamax')
 

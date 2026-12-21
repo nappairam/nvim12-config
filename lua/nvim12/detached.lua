@@ -9,54 +9,24 @@
 --   one started just to attach somewhere else. A server left without UI and
 --   without content quits on UILeave instead.
 -- - Surviving servers are invisible, so the statusline shows how many exist.
+local instances = require('nvim12.instances')
+
 local M = { count = 0 }
 
--- No UI attached, and not a headless instance (those never have one)
-local EXPR = "empty(nvim_list_uis()) && index(v:argv, '--headless') < 0"
-
 local function refresh()
-  local pending, found = 0, 0
-  local function done()
-    pending = pending - 1
-    if pending > 0 or found == M.count then return end
+  instances.list(function(servers)
+    local found = 0
+    for _, s in ipairs(servers) do
+      if s.uis == 0 then found = found + 1 end
+    end
+    if found == M.count then return end
     M.count = found
     vim.cmd.redrawstatus({ bang = true })
-  end
-  for _, srv in ipairs(vim.fn.serverlist({ info = true })) do
-    if not srv.own then
-      pending = pending + 1
-      vim.system(
-        { vim.v.progpath, '--server', srv.addr, '--remote-expr', EXPR },
-        { text = true, timeout = 2000 },
-        vim.schedule_wrap(function(out)
-          if out.code == 0 and vim.trim(out.stdout) == '1' then found = found + 1 end
-          done()
-        end)
-      )
-    end
-  end
-  if pending == 0 and M.count ~= 0 then
-    M.count = 0
-    vim.cmd.redrawstatus({ bang = true })
-  end
+  end)
 end
 
 function M.section()
   return M.count > 0 and ('detached:' .. M.count) or ''
-end
-
--- Nothing worth keeping: only unnamed, empty buffers and no terminal
-local function is_empty()
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    local bt = vim.bo[buf].buftype
-    if bt == 'terminal' then return false end
-    if vim.bo[buf].buflisted and bt == '' then
-      if vim.api.nvim_buf_get_name(buf) ~= '' then return false end
-      local lines = vim.api.nvim_buf_get_lines(buf, 0, 2, false)
-      if #lines > 1 or lines[1] ~= '' then return false end
-    end
-  end
-  return true
 end
 
 --- Like :detach, without the client printing its "Detached from" hint
@@ -86,7 +56,7 @@ function M.setup()
   vim.api.nvim_create_autocmd('UILeave', {
     group = group,
     callback = vim.schedule_wrap(function()
-      if #vim.api.nvim_list_uis() == 0 and is_empty() then vim.cmd('qall!') end
+      if #vim.api.nvim_list_uis() == 0 and instances.is_empty() then vim.cmd('qall!') end
     end),
   })
   vim.api.nvim_create_autocmd('FocusGained', { group = group, callback = refresh })

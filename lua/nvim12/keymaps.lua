@@ -17,6 +17,7 @@ map('n', 'ZQ', '<nop>')
 
 -- Leave the instance running in the background
 map('n', 'ZD', function() require('nvim12.detached').detach() end, { desc = 'Detach UI' })
+map('n', 'ZC', '<cmd>Instances<cr>', { desc = 'Connect to another instance' })
 
 -- Disable case change in visual
 map('v', 'u', '<nop>')
