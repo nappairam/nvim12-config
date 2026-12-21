@@ -49,7 +49,7 @@ vim.o.wildmode = 'full'
 vim.o.emoji = false
 
 -- Transparency
-vim.o.winblend = 25
+vim.o.winblend = 0
 vim.o.pumblend = 25
 
 -- Diff
