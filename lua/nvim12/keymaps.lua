@@ -15,6 +15,9 @@ map({ 'n', 'v' }, 'L', 'g_', { desc = 'Line end' })
 map('n', 'ZZ', '<nop>')
 map('n', 'ZQ', '<nop>')
 
+-- Leave the instance running in the background
+map('n', 'ZD', function() require('nvim12.detached').detach() end, { desc = 'Detach UI' })
+
 -- Disable case change in visual
 map('v', 'u', '<nop>')
 map('v', 'U', '<nop>')
