@@ -59,6 +59,19 @@ autocmd('BufWritePre', {
   end,
 })
 
+-- Report what vim.pack actually changed
+autocmd('PackChanged', {
+  group = augroup('pack_notify', { clear = true }),
+  callback = function(ev)
+    local msg = ('vim.pack: %s %s'):format(ev.data.kind, ev.data.spec.name)
+    if ev.data.kind ~= 'delete' then
+      local out = vim.system({ 'git', 'log', '-1', '--format=%h' }, { cwd = ev.data.path, text = true }):wait()
+      if out.code == 0 then msg = msg .. ' -> ' .. vim.trim(out.stdout) end
+    end
+    vim.notify(msg)
+  end,
+})
+
 -- UI2 floating window customizations
 -- Set highlight for the msg floating window to use NormalFloat colors
 vim.api.nvim_create_autocmd("FileType", {
