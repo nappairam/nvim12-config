@@ -59,14 +59,6 @@ autocmd('BufWritePre', {
   end,
 })
 
--- Check for external file changes on focus return or terminal exit
-autocmd({ 'FocusGained', 'TermClose', 'TermLeave' }, {
-  group = augroup('checktime', { clear = true }),
-  callback = function()
-    if vim.bo.buftype ~= 'nofile' then vim.cmd('checktime') end
-  end,
-})
-
 -- UI2 floating window customizations
 -- Set highlight for the msg floating window to use NormalFloat colors
 vim.api.nvim_create_autocmd("FileType", {
