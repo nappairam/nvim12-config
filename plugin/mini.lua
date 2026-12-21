@@ -3,6 +3,9 @@ vim.pack.add({ 'https://github.com/nvim-mini/mini.nvim' })
 require('mini.ai').setup()
 require('mini.basics').setup()
 require('mini.bracketed').setup()
+-- Keep builtin ]C/[C (jump between multicursors)
+vim.keymap.del({ 'n', 'x', 'o' }, ']C')
+vim.keymap.del({ 'n', 'x', 'o' }, '[C')
 require('mini.clue').setup({
   triggers = {
     { mode = 'n', keys = '<leader>' },

@@ -22,9 +22,9 @@ map('v', 'U', '<nop>')
 -- Buffer/file operations
 map('n', 'X', '<cmd>bnext<cr>', { desc = 'Next buffer' })
 map('n', 'W', '<cmd>w<cr>', { desc = 'Save file' })
-map('n', 'Q', '<cmd>bdelete<cr>', { desc = 'Close buffer' })
 map('n', 'bn', '<cmd>bn<cr>', { desc = 'Move to next buffer' })
 map('n', 'bp', '<cmd>bp<cr>', { desc = 'Move to prev buffer' })
+map('n', 'bd', '<cmd>bdelete<cr>', { desc = 'Close buffer' })
 
 -- Indentation (keep selection)
 map('v', '>', '>gv')
