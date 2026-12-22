@@ -85,6 +85,19 @@ Leader is `<Space>`.
 | `gt`, `<C-]>` | Go to tag, with a list when ambiguous |
 | `[[` / `]]` | Previous / next section, centered |
 
+### Completion (blink.cmp)
+
+The menu opens while typing, in insert mode and on the command line.
+
+| Key | Action |
+|---|---|
+| `<Tab>` | Accept the selected item |
+| `<C-n>` / `<C-p>`, `<Down>` / `<Up>` | Select next / previous |
+| `<C-e>` | Close the menu |
+| `<C-space>` | Open the menu, or show documentation |
+| `<C-k>` | Toggle signature help |
+| `<C-x><C-l>`, `<C-x><C-f>`, `<C-x>s` | Builtin line / file / spelling completion |
+
 ### Multicursor (builtin)
 
 `Q` and `]C` / `[C` are left unmapped for it.

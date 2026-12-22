@@ -1,8 +1,7 @@
 -- Leader key (must be set before keymaps)
 vim.g.mapleader = ' '
 
--- Completion
-vim.o.autocomplete = true
+-- Builtin completion menu (<C-x> completions); blink.cmp does the automatic one
 vim.o.pumborder = 'rounded'
 vim.o.pummaxwidth = 40
 vim.o.completeopt = 'menu,menuone,noselect,nearest'
